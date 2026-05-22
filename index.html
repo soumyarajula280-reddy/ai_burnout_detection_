@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Burnout Detection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 id="title">AI Mental Health Burnout Detection</h1>
+
+    <form action="/predict" method="POST">
+
+        <input type="email"
+               id="email"
+               placeholder="Enter Email"
+               required>
+
+        <select id="language" onchange="changeLanguage()">
+
+            <option value="en">English</option>
+
+            <option value="te">Telugu</option>
+
+            <option value="ta">Tamil</option>
+
+            <option value="hi">Hindi</option>
+
+            <option value="kn">Kannada</option>
+
+            <option value="ml">Malayalam</option>
+
+            <option value="fr">French</option>
+
+            <option value="es">Spanish</option>
+
+            <option value="de">German</option>
+
+            <option value="ja">Japanese</option>
+
+            <option value="ko">Korean</option>
+
+            <option value="zh">Chinese</option>
+
+        </select>
+        <select id="language" onchange="changeLanguage()">
+
+    <option value="en">English</option>
+    <option value="te">Telugu</option>
+    <option value="ta">Tamil</option>
+    <option value="hi">Hindi</option>
+    <option value="kn">Kannada</option>
+    <option value="ml">Malayalam</option>
+
+</select>
+<input type="hidden" name="lang" id="langInput" value="en">
+
+        <input type="number"
+               step="0.1"
+               name="sleep"
+               id="sleep"
+               placeholder="Sleep Hours">
+
+        <input type="number"
+               name="activity"
+               id="activity"
+               placeholder="Physical Activity Days">
+
+        <input type="number"
+               step="0.1"
+               name="work"
+               id="work"
+               placeholder="Work Hours">
+
+        <input type="number"
+               step="0.1"
+               name="screen"
+               id="screen"
+               placeholder="Screen Time">
+
+        <button type="submit" id="btn">Predict</button>
+
+    </form>
+
+</div>
+
+<script>
+
+function changeLanguage(){
+
+    let lang = document.getElementById("language").value;
+    document.getElementById("langInput").value = lang;
+
+    let title = document.getElementById("title");
+
+    let email = document.getElementById("email");
+
+    let sleep = document.getElementById("sleep");
+
+    let activity = document.getElementById("activity");
+
+    let work = document.getElementById("work");
+
+    let screen = document.getElementById("screen");
+
+    let btn = document.getElementById("btn");
+
+    // TELUGU
+    if(lang == "te"){
+
+        title.innerHTML = "AI మానసిక ఆరోగ్య బర్నౌట్ గుర్తింపు";
+
+        email.placeholder = "ఈమెయిల్ నమోదు చేయండి";
+
+        sleep.placeholder = "నిద్ర గంటలు";
+
+        activity.placeholder = "శారీరక వ్యాయామ రోజులు";
+
+        work.placeholder = "పని గంటలు";
+
+        screen.placeholder = "స్క్రీన్ టైమ్ గంటలు";
+
+        btn.innerHTML = "అంచనా వేయండి";
+    }
+
+    // TAMIL
+    else if(lang == "ta"){
+
+        title.innerHTML = "AI மனநல பர்ன்அவுட் கண்டறிதல்";
+
+        email.placeholder = "மின்னஞ்சல் உள்ளிடவும்";
+
+        sleep.placeholder = "தூக்க நேரம்";
+
+        activity.placeholder = "உடற்பயிற்சி நாட்கள்";
+
+        work.placeholder = "வேலை நேரம்";
+
+        screen.placeholder = "திரை நேரம்";
+
+        btn.innerHTML = "கணிக்கவும்";
+    }
+
+    // HINDI
+    else if(lang == "hi"){
+
+        title.innerHTML = "AI मानसिक स्वास्थ्य बर्नआउट पहचान";
+
+        email.placeholder = "ईमेल दर्ज करें";
+
+        sleep.placeholder = "नींद के घंटे";
+
+        activity.placeholder = "शारीरिक गतिविधि के दिन";
+
+        work.placeholder = "कार्य घंटे";
+
+        screen.placeholder = "स्क्रीन समय";
+
+        btn.innerHTML = "पूर्वानुमान करें";
+    }
+
+    // KANNADA
+    else if(lang == "kn"){
+
+        title.innerHTML = "AI ಮಾನಸಿಕ ಆರೋಗ್ಯ ಬರ್ನೌಟ್ ಪತ್ತೆ";
+
+        email.placeholder = "ಇಮೇಲ್ ನಮೂದಿಸಿ";
+
+        sleep.placeholder = "ನಿದ್ರೆಯ ಗಂಟೆಗಳು";
+
+        activity.placeholder = "ದೈಹಿಕ ಚಟುವಟಿಕೆ ದಿನಗಳು";
+
+        work.placeholder = "ಕೆಲಸದ ಗಂಟೆಗಳು";
+
+        screen.placeholder = "ಸ್ಕ್ರೀನ್ ಸಮಯ";
+
+        btn.innerHTML = "ಭವಿಷ್ಯ ನುಡಿಸಿ";
+    }
+
+    // MALAYALAM
+    else if(lang == "ml"){
+
+        title.innerHTML = "AI മാനസികാരോഗ്യ ബേൺഔട്ട് കണ്ടെത്തൽ";
+
+        email.placeholder = "ഇമെയിൽ നൽകുക";
+
+        sleep.placeholder = "ഉറക്ക സമയം";
+
+        activity.placeholder = "ശാരീരിക പ്രവർത്തന ദിവസങ്ങൾ";
+
+        work.placeholder = "ജോലി സമയം";
+
+        screen.placeholder = "സ്ക്രീൻ സമയം";
+
+        btn.innerHTML = "പ്രവചിക്കുക";
+    }
+
+    // FRENCH
+    else if(lang == "fr"){
+
+        title.innerHTML = "Détection de Burnout Mental par IA";
+
+        email.placeholder = "Entrez votre email";
+
+        sleep.placeholder = "Heures de sommeil";
+
+        activity.placeholder = "Activité physique";
+
+        work.placeholder = "Heures de travail";
+
+        screen.placeholder = "Temps d'écran";
+
+        btn.innerHTML = "Prédire";
+    }
+
+    // SPANISH
+    else if(lang == "es"){
+
+        title.innerHTML = "Detección de Agotamiento Mental con IA";
+
+        email.placeholder = "Ingrese correo electrónico";
+
+        sleep.placeholder = "Horas de sueño";
+
+        activity.placeholder = "Actividad física";
+
+        work.placeholder = "Horas de trabajo";
+
+        screen.placeholder = "Tiempo de pantalla";
+
+        btn.innerHTML = "Predecir";
+    }
+
+    // GERMAN
+    else if(lang == "de"){
+
+        title.innerHTML = "KI Psychische Burnout-Erkennung";
+
+        email.placeholder = "E-Mail eingeben";
+
+        sleep.placeholder = "Schlafstunden";
+
+        activity.placeholder = "Körperliche Aktivität";
+
+        work.placeholder = "Arbeitsstunden";
+
+        screen.placeholder = "Bildschirmzeit";
+
+        btn.innerHTML = "Vorhersagen";
+    }
+
+    // JAPANESE
+    else if(lang == "ja"){
+
+        title.innerHTML = "AIメンタルバーンアウト検出";
+
+        email.placeholder = "メールを入力";
+
+        sleep.placeholder = "睡眠時間";
+
+        activity.placeholder = "運動日数";
+
+        work.placeholder = "勤務時間";
+
+        screen.placeholder = "スクリーン時間";
+
+        btn.innerHTML = "予測";
+    }
+
+    // KOREAN
+    else if(lang == "ko"){
+
+        title.innerHTML = "AI 정신 건강 번아웃 감지";
+
+        email.placeholder = "이메일 입력";
+
+        sleep.placeholder = "수면 시간";
+
+        activity.placeholder = "신체 활동";
+
+        work.placeholder = "근무 시간";
+
+        screen.placeholder = "화면 시간";
+
+        btn.innerHTML = "예측";
+    }
+
+    // CHINESE
+    else if(lang == "zh"){
+
+        title.innerHTML = "AI心理健康倦怠检测";
+
+        email.placeholder = "输入邮箱";
+
+        sleep.placeholder = "睡眠时间";
+
+        activity.placeholder = "身体活动";
+
+        work.placeholder = "工作时间";
+
+        screen.placeholder = "屏幕时间";
+
+        btn.innerHTML = "预测";
+    }
+
+    // ENGLISH
+    else{
+
+        title.innerHTML = "AI Mental Health Burnout Detection";
+
+        email.placeholder = "Enter Email";
+
+        sleep.placeholder = "Sleep Hours";
+
+        activity.placeholder = "Physical Activity Days";
+
+        work.placeholder = "Work Hours";
+
+        screen.placeholder = "Screen Time";
+
+        btn.innerHTML = "Predict";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

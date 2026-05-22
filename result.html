@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Burnout Prediction Result</h1>
+
+    <h2>{{ burnout }}</h2>
+
+    <h3>Main Reasons:</h3>
+
+    <ul>
+        {% for r in reason %}
+        <li>{{ r }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Suggestions:</h3>
+
+    <ul>
+        {% for s in suggestions %}
+        <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+</body>
+</html>
